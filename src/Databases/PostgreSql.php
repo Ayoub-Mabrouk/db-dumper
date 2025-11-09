@@ -71,11 +71,11 @@ class PostgreSql extends DbDumper
         }
 
         if (! empty($this->includeTables)) {
-            $command[] = '-t '.implode(' -t ', $this->includeTables);
+            $command = array_merge($command, array_map(fn($table) => "-t {$table}", $this->includeTables));
         }
 
         if (! empty($this->excludeTables)) {
-            $command[] = '-T '.implode(' -T ', $this->excludeTables);
+            $command = array_merge($command, array_map(fn($table) => "-T {$table}", $this->excludeTables));
         }
 
         return $this->echoToFile(implode(' ', $command), $dumpFile);
