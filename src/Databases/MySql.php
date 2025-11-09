@@ -292,8 +292,7 @@ class MySql extends DbDumper
         $finalDumpCommand = implode(' ', $command);
 
         if ($this->skipAutoIncrement) {
-            $sedCommand = "sed 's/ AUTO_INCREMENT=[0-9]*\b//'";
-            $finalDumpCommand .= " | {$sedCommand}";
+            $finalDumpCommand .= " | sed 's/ AUTO_INCREMENT=[0-9]*\b//'";
         }
 
         return $finalDumpCommand;
