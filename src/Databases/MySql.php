@@ -281,8 +281,7 @@ class MySql extends DbDumper
         }
 
         if (! empty($this->includeTables)) {
-            $includeTables = implode(' ', $this->includeTables);
-            $command[] = "--tables {$includeTables}";
+            $command[] = '--tables ' . implode(' ', $this->includeTables);
         }
 
         foreach ($this->extraOptionsAfterDbName as $extraOptionAfterDbName) {
